@@ -1,1 +1,299 @@
 
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H5 – Gitar Hero</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #222;
+            background-color: #fff;
+        }
+
+        h1, h2 {
+            color: #222;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        h2 {
+            margin-top: 35px;
+            font-size: 1.5em;
+        }
+
+        p {
+            margin: 16px 0;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        figure {
+            margin: 25px 0;
+        }
+
+        figure img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        figcaption {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        a {
+            color: #0969da;
+        }
+    </style>
+</head>
+<body>
+
+<h1>H5 – Gitar Hero</h1>
+
+<h2>x) Lue ja tiivistä</h2>
+
+<p>Tärkeitä asioita:</p>
+
+<ul>
+    <li>Git on versionhallintajärjestelmä, jonka avulla voidaan tallentaa projektin eri versioita ja seurata niihin tehtyjä muutoksia.</li>
+    <li>Git ei tallenna pelkästään tiedostoihin tehtyjä muutoksia, vaan tallentaa projektista tilannekuvia.</li>
+    <li>Gitin käytössä on kolme tärkeää vaihetta: modified, staged ja committed. Ensin tiedostoa muokataan, sitten muutokset lisätään odottamaan tallennusta ja lopuksi ne tallennetaan commitilla.</li>
+    <li>Jokaisella käyttäjällä on omalla koneellaan kopio projektin versionhallinnasta.</li>
+    <li>Gitin avulla voidaan myös palata aikaisempiin versioihin, jos projektissa tapahtuu virheitä.</li>
+</ul>
+
+<h2>Gitin peruskomennot</h2>
+
+<p>Tutustuin myös seuraavaan komentokokonaisuuteen:</p>
+
+<pre><code>git add --all && git commit
+git pull && git push</code></pre>
+
+<p>Selitykset:</p>
+
+<ul>
+    <li><code>git add --all</code> lisää kaikki tehdyt muutokset seuraavaan commitiin.</li>
+    <li><code>git commit</code> tallentaa lisätyt muutokset paikalliseen versionhallintaan.</li>
+    <li><code>git pull</code> hakee etärepositoriosta uusimmat muutokset ja yhdistää ne paikalliseen projektiin.</li>
+    <li><code>git push</code> lähettää omat paikalliset commitit etärepositorioon.</li>
+</ul>
+
+<p>Merkintä <code>&&</code> tarkoittaa, että seuraava komento suoritetaan vain, jos edellinen onnistuu. Puolipiste puolestaan erottaa komennot toisistaan ilman samaa onnistumisehtoa.</p>
+
+<p>Mielestäni näiden komentojen ymmärtäminen on tärkeää, koska niitä tulee käytettyä lähes aina, kun projektia kehitetään Gitin avulla.</p>
+
+<h2>a) Online</h2>
+
+<p>Aloitin tehtävän luomalla GitHubiin uuden julkisen repositorion nimellä <code>sunshine</code>. Lisäsin myös README-tiedoston ja GPL-3.0-lisenssin.</p>
+
+<p>Tämän jälkeen tarkistin, että repositorio näkyy GitHubissa ja että sen sisältö on luotu oikein.</p>
+
+<figure>
+    <figcaption><strong>Kuva 1.</strong> GitHubiin luotu sunshine-repositorio.</figcaption>
+    <img src="kuvat/h5-01.png" alt="GitHubiin luotu sunshine-repositorio">
+</figure>
+
+<h2>b) Dolly</h2>
+
+<p>Seuraavaksi testasin SSH-yhteyden GitHubiin komennolla:</p>
+
+<pre><code>ssh -T git@github.com</code></pre>
+
+<p>Terminaali ilmoitti, että tunnistautuminen onnistui. GitHubin ilmoitus kertoi, ettei palvelin tarjoa shell-yhteyttä. Tämä on normaalia, sillä yhteyttä käytetään Git-toimintoihin eikä tavalliseen komentorivikirjautumiseen.</p>
+
+<p>Tämän jälkeen kloonasin repositorion omalle Debian-palvelimelleni:</p>
+
+<pre><code>git clone git@github.com:Sebuare/sunshine.git</code></pre>
+
+<p>Siirryin repositorion kansioon ja tarkistin sen sisällön <code>ls</code>-komennolla.</p>
+
+<figure>
+    <figcaption><strong>Kuva 2.</strong> SSH-yhteyden onnistunut testaus.</figcaption>
+    <img src="kuvat/h5-02.png" alt="SSH-yhteyden testaaminen GitHubiin">
+</figure>
+
+<figure>
+    <figcaption><strong>Kuva 3.</strong> Repositorion kloonaaminen Debianille ja tiedostojen tarkistaminen.</figcaption>
+    <img src="kuvat/h5-03.png" alt="Repositorion kloonaaminen ja tiedostojen tarkistaminen">
+</figure>
+
+<h2>c) Doh!</h2>
+
+<p>Seuraavaksi muokkasin repositorion README-tiedostoa Nanolla:</p>
+
+<pre><code>nano README.md</code></pre>
+
+<p>Lisäsin tiedostoon tekstiä ja tarkistin muutokset komennolla:</p>
+
+<pre><code>git status</code></pre>
+
+<p>Git ilmoitti, että README.md oli muuttunut. Lisäsin muutokset versionhallintaan ja tallensin ne commitilla:</p>
+
+<pre><code>git add .
+git commit
+git push</code></pre>
+
+<p>Tämän jälkeen tarkistin GitHubista, että tekemäni muutos näkyi myös etärepositoriossa.</p>
+
+<figure>
+    <figcaption><strong>Kuva 4.</strong> README-tiedoston muokkaaminen sekä muutosten commitointi ja lähettäminen GitHubiin.</figcaption>
+    <img src="kuvat/h5-04.png" alt="README-tiedoston muokkaaminen ja Git-komennot">
+</figure>
+
+<figure>
+    <figcaption><strong>Kuva 5.</strong> Päivitetty README-tiedosto näkyy GitHubissa.</figcaption>
+    <img src="kuvat/h5-05.png" alt="Päivitetty README GitHubissa">
+</figure>
+
+<h2>d) Tukki</h2>
+
+<p>Seuraavaksi testasin, miten Gitillä voidaan palauttaa virheellinen muutos.</p>
+
+<p>Lisäsin README-tiedoston loppuun ylimääräisen tekstin seuraavalla komennolla:</p>
+
+<pre><code>echo "Tämä on virheellinen muutos!" >> README.md</code></pre>
+
+<p>Tarkistin muutoksen komennolla:</p>
+
+<pre><code>git status</code></pre>
+
+<p>Tämän jälkeen palautin tiedoston viimeisimpään commitissa tallennettuun tilaan:</p>
+
+<pre><code>git reset --hard</code></pre>
+
+<p>Lopuksi tarkistin vielä Gitin tilan:</p>
+
+<pre><code>git status</code></pre>
+
+<p>Git ilmoitti, että työpuu oli puhdas eikä tallentamattomia muutoksia ollut jäljellä. Näin sain poistettua tekemäni virheellisen muutoksen.</p>
+
+<p>Tutkin myös projektin aikaisempia muutoksia komennolla:</p>
+
+<pre><code>git log --patch</code></pre>
+
+<p>Komennolla pystyin tarkastelemaan commit-historiaa ja näkemään, mitä tiedostoihin oli eri vaiheissa lisätty tai poistettu. Tulosteesta näkyi myös oma nimi ja sähköpostiosoite.</p>
+
+<figure>
+    <figcaption><strong>Kuva 6.</strong> Virheellisen muutoksen tekeminen ja palauttaminen git reset --hard -komennolla.</figcaption>
+    <img src="kuvat/h5-06.png" alt="Virheellisen muutoksen palauttaminen">
+</figure>
+
+<figure>
+    <figcaption><strong>Kuva 7.</strong> Git-historian tutkiminen git log --patch -komennolla.</figcaption>
+    <img src="kuvat/h5-07.png" alt="Git-historian tarkastelu">
+</figure>
+
+<h2>e) Gitanbile</h2>
+
+<p>Viimeisessä vaiheessa siirsin aikaisemmassa H4-tehtävässä tekemäni Pizza Fantasia -tehtävän sunshine-repositorioon.</p>
+
+<p>Käytin siirtämiseen seuraavaa komentoa:</p>
+
+<pre><code>cp -a ~/h4-pizzafantasia/. ~/sunshine/</code></pre>
+
+<p>Komennolla kopioin H4-projektin tiedostot sunshine-kansioon. Tarkistin tämän jälkeen, että tarvittavat tiedostot olivat mukana:</p>
+
+<pre><code>ls -la</code></pre>
+
+<p>Repositoriossa näkyivät muun muassa <code>hosts.ini</code>, <code>redis.conf</code>, <code>site.yml</code> sekä <code>roles</code>-kansio.</p>
+
+<p>Seuraavaksi suoritin Ansible-playbookin:</p>
+
+<pre><code>ansible-playbook -i hosts.ini site.yml --ask-become-pass</code></pre>
+
+<p>Playbookin tarkoituksena oli asentaa ja määrittää Redis-palvelin. Suorituksessa Ansible kävi läpi kaikki tehtävät onnistuneesti:</p>
+
+<ul>
+    <li>Gathering Facts</li>
+    <li>Install Redis server</li>
+    <li>Ensure Redis is running</li>
+    <li>Copy Redis configuration</li>
+    <li>Show Git version control test</li>
+</ul>
+
+<p>Suorituksen lopussa yhteenveto näytti viisi onnistunutta tehtävää (<code>ok=5</code>) eikä yhtään epäonnistumista (<code>failed=0</code>). Myös <code>changed=0</code>, koska järjestelmässä ei tällä suorituskerralla tarvinnut tehdä uusia muutoksia.</p>
+
+<p>Tämän jälkeen lisäsin projektin tiedostot Gitin versionhallintaan:</p>
+
+<pre><code>git add .
+git status
+git commit
+git push</code></pre>
+
+<p>Tarkistin vielä lopuksi GitHubista, että Ansible-projektin tiedostot olivat siirtyneet sunshine-repositorioon onnistuneesti.</p>
+
+<figure>
+    <figcaption><strong>Kuva 8.</strong> H4-projektin tiedostojen kopioiminen sunshine-repositorioon.</figcaption>
+    <img src="kuvat/h5-08.png" alt="H4-projektin tiedostojen kopiointi">
+</figure>
+
+<figure>
+    <figcaption><strong>Kuva 9.</strong> Redis-palvelimen Ansible-playbookin onnistunut suoritus.</figcaption>
+    <img src="kuvat/h5-09.png" alt="Redis-palvelimen Ansible-playbookin suoritus">
+</figure>
+
+<figure>
+    <figcaption><strong>Kuva 10.</strong> Tiedostojen lisääminen Gitin versionhallintaan, commitointi ja push.</figcaption>
+    <img src="kuvat/h5-10.png" alt="Git add, commit ja push">
+</figure>
+
+<figure>
+    <figcaption><strong>Kuva 11.</strong> Lopullinen sunshine-repositorio GitHubissa, jossa Ansible-projektin tiedostot näkyvät.</figcaption>
+    <img src="kuvat/h5-11.png" alt="Lopullinen sunshine-repositorio GitHubissa">
+</figure>
+
+<h2>Lähteet</h2>
+
+<ul>
+    <li>Chacon, S. &amp; Straub, B. 2014. <em>Pro Git. 2nd Edition.</em> Luku 1.3: What is Git?
+        <a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git">https://git-scm.com/book/en/v2/Getting-Started-What-is-Git</a>
+    </li>
+    <li>Git Documentation. Git-komentojen dokumentaatio.
+        <a href="https://git-scm.com/docs/git">https://git-scm.com/docs/git</a>
+    </li>
+    <li>Chacon, S. &amp; Straub, B. 2014. <em>Pro Git. 2nd Edition. Chapter 2.2: Recording Changes to the Repository.</em>
+        <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository</a>
+    </li>
+</ul>
+
+</body>
+</html>
+
